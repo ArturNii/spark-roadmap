@@ -240,6 +240,30 @@ footer b{color:var(--text)}
     <article class="post big">
       <span class="new">НОВОЕ</span>
       <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a2a"/><stop offset="1" stop-color="#3a2f3e"/></linearGradient></defs>
+        <rect width="400" height="220" fill="url(#msky)"/>
+        <g fill="#e7e2d9" opacity=".7"><circle cx="40" cy="30" r="1.5"/><circle cx="90" cy="60" r="1"/><circle cx="150" cy="22" r="1.2"/><circle cx="350" cy="40" r="1.4"/><circle cx="300" cy="18" r="1"/></g>
+        <circle cx="330" cy="60" r="18" fill="#cfd6df"/><circle cx="338" cy="54" r="16" fill="#1d2032"/>
+        <path d="M0 150 L400 150 L400 220 L0 220Z" fill="#4e3826"/>
+        <path d="M250 150 C258 182 318 186 328 150Z" fill="#1c140f"/>
+        <g fill="#7a5a3a"><circle cx="340" cy="146" r="5"/><circle cx="350" cy="142" r="4"/><circle cx="244" cy="146" r="4"/></g>
+        <ellipse cx="150" cy="150" rx="70" ry="22" fill="#ff7a1a" opacity=".16"/>
+        <g fill="#2a1a12"><rect x="118" y="144" width="64" height="8" rx="4" transform="rotate(10 150 148)"/><rect x="118" y="144" width="64" height="8" rx="4" transform="rotate(-10 150 148)"/></g>
+        <path class="flame" d="M136 146 C130 126 146 118 148 96 C156 114 168 118 166 136 C170 128 174 126 174 118 C182 132 178 144 170 148Z" fill="#ff8a2b"/>
+        <path class="flame" style="animation-delay:-.4s" d="M144 148 C142 136 150 130 152 118 C158 128 160 136 156 148Z" fill="#fff1b0"/>
+        <g transform="translate(60 118)"><rect width="34" height="40" rx="8" fill="#4b5a3a"/><rect x="6" y="18" width="22" height="14" rx="3" fill="#3e4a30"/></g>
+        <g fill="none" stroke="#ffc35a" stroke-width="5" stroke-linecap="round" opacity=".9"><path d="M226 66 A34 34 0 1 1 214 40"/></g>
+        <path d="M206 30 L218 42 L202 46Z" fill="#ffc35a" opacity=".9"/>
+      </svg>
+      <div class="txt">
+        <div class="when">Декабрь 2026</div>
+        <h3>Мир, который помнит</h3>
+        <p>Вышел из игры, вернулся, а всё на своих местах: вырытые ямы, костры, вещи на земле, твой рюкзак и даже недолеченная рана. Пока сервер работает, мир живёт и без тебя: оставленная еда портится, а костёр прогорает. Отошёл на минутку и тут же вернулся? Твой персонаж ещё стоит там, где ты его оставил.</p>
+      </div>
+    </article>
+
+    <article class="post">
+      <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2433"/><stop offset="1" stop-color="#5a3a28"/></linearGradient></defs>
         <rect width="400" height="220" fill="url(#nsky)"/>
         <path d="M0 120 L400 120 L400 220 L0 220Z" fill="#6b4a2e"/>
@@ -258,7 +282,6 @@ footer b{color:var(--text)}
     </article>
 
     <article class="post">
-      <span class="new">НОВОЕ</span>
       <svg class="pic" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="300" height="150" fill="#1d1820"/>
         <ellipse cx="150" cy="120" rx="140" ry="60" fill="#ff7a1a" opacity=".18"/>
@@ -364,10 +387,10 @@ footer b{color:var(--text)}
   <h2>На горизонте</h2>
   <p class="lead">То, над чем работаем в ближайшее время.</p>
   <div class="soon">
-    <div class="card"><svg viewBox="0 0 64 64"><use href="#i-save"/></svg><div><h3>Мир, который помнит</h3><p>Выкопанные ямы, костры и вещи никуда не денутся, когда ты выйдешь из игры.</p></div></div>
     <div class="card"><svg viewBox="0 0 64 64"><use href="#i-anim"/></svg><div><h3>Живые руки</h3><p>Персонаж будет копать, рубить, есть и мастерить на твоих глазах, а не только двигать полоски.</p></div></div>
     <div class="card"><svg viewBox="0 0 64 64"><use href="#i-sound"/></svg><div><h3>Голос мира</h3><p>Треск костра, шорох шагов по гравию и траве, ветер в руинах и звуки ночи.</p></div></div>
     <div class="card"><svg viewBox="0 0 64 64"><use href="#i-animal"/></svg><div><h3>Первые опасности</h3><p>Чтобы держать огонь горящим было зачем.</p></div></div>
+    <div class="card"><svg viewBox="0 0 64 64"><use href="#i-craft"/></svg><div><h3>Топор за работой</h3><p>Рубить деревья, разделывать добычу и греть то, что требует жара.</p></div></div>
   </div>
 </section>
 </main>
@@ -452,8 +475,11 @@ const CHAPTERS = [
      ["d","День сменяется ночью, а ночью холодает."],
      ["t","Опасности, от которых спасает только горящий огонь."]],
      result:"<b>первой главы:</b> вдвоём от охапки палок до горячей еды."},
-   {t:"Мир, который помнит", icon:"save", items:[
-     ["t","Вышел из игры, вернулся, а всё на месте: вещи, костры и вырытые ямы."]]},
+   {t:"Мир, который помнит", icon:"save", about:"Мир не исчезает, когда ты уходишь.", items:[
+     ["d","Вышел из игры, вернулся, а всё на месте: вещи, костры и вырытые ямы."],
+     ["d","Пока сервер работает, мир живёт и без тебя: еда портится, костры прогорают."],
+     ["d","Отошёл на минутку — персонаж ещё ждёт тебя на том же месте."]],
+     result:"выключил игру, включил, и всё на месте."},
    {t:"Живые движения", icon:"anim", items:[
      ["t","Персонаж берёт, бросает, рубит, ест и мастерит на твоих глазах."]]},
    {t:"Понятно с первого взгляда", icon:"ui", items:[
