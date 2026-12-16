@@ -63,6 +63,10 @@ h2{font-size:clamp(24px,4.5vw,32px);line-height:1.2;margin:0 0 8px}
 .post h3{margin:4px 0 8px;font-size:19px;line-height:1.3}
 .post p{margin:0;color:#d3ccbf;font-size:15px}
 .post .new{position:absolute;top:12px;left:12px;font-size:11.5px;font-weight:700;letter-spacing:.1em;padding:3px 10px;border-radius:999px;background:var(--ember);color:#1a0f06}
+.news:not(.open){grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.news:not(.open) .post.old{display:none}
+.more-news{display:block;margin:18px auto 0;padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:#d3ccbf;font:inherit;font-size:15px;cursor:pointer}
+.more-news:hover{border-color:#ffc35a;color:#ffd88a}
 .post.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .post.big svg.pic{height:100%;min-height:220px}
 .post.big .txt{padding:24px 26px;align-self:center}
@@ -235,10 +239,35 @@ footer b{color:var(--text)}
 <section id="news">
   <h2>Новости разработки</h2>
   <p class="lead">Свежее из мастерской: что уже можно потрогать в игре.</p>
-  <div class="news">
-
+  <div class="news" id="newsList">
     <article class="post big">
       <span class="new">НОВОЕ</span>
+      <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="csky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a2c"/><stop offset="1" stop-color="#4a3a2a"/></linearGradient></defs>
+        <rect width="400" height="220" fill="url(#csky)"/>
+        <path d="M0 176 L400 176 L400 220 L0 220Z" fill="#3e3022"/>
+        <g stroke="#5b4636" stroke-linecap="round" fill="none">
+          <path d="M110 176 L112 60" stroke-width="16"/>
+          <path d="M111 104 L80 70" stroke-width="7"/><path d="M112 84 L146 52" stroke-width="6"/><path d="M80 70 L70 52" stroke-width="4"/><path d="M146 52 L152 36" stroke-width="3"/>
+        </g>
+        <path d="M100 150 L122 140 L122 158 Z" fill="#c9a66b"/>
+        <g transform="translate(176 92) rotate(-28)"><rect x="-4" y="0" width="8" height="78" rx="3" fill="#a4552a"/><path d="M-4 4 L-26 -4 L-30 18 L-4 16Z" fill="#9aa0a8"/></g>
+        <g fill="none" stroke="#ffc35a" stroke-width="3" stroke-linecap="round" opacity=".9"><path d="M150 120 L160 112"/><path d="M148 132 L162 130"/></g>
+        <g><rect x="230" y="160" width="70" height="16" rx="8" fill="#6b4a2e"/><circle cx="300" cy="168" r="8" fill="#c9a66b"/><circle cx="300" cy="168" r="4" fill="none" stroke="#8a6a3e" stroke-width="1.5"/></g>
+        <g fill="#7a5a3a"><rect x="318" y="150" width="34" height="10" rx="3" transform="rotate(-8 335 155)"/><rect x="322" y="162" width="34" height="10" rx="3"/><rect x="356" y="156" width="30" height="10" rx="3" transform="rotate(12 371 161)"/></g>
+        <g fill="#c9a66b"><path d="M258 190 l8 -3 l2 4z"/><path d="M276 194 l7 -4 l1 5z"/><path d="M244 196 l6 -2 l1 4z"/></g>
+        <g fill="#2e3b26"><circle cx="40" cy="168" r="18"/><circle cx="58" cy="160" r="14"/><circle cx="24" cy="160" r="12"/></g>
+        <g stroke="#6b4a2e" stroke-width="3" stroke-linecap="round"><path d="M44 186 L36 150"/><path d="M38 186 L54 152"/></g>
+      </svg>
+      <div class="txt">
+        <div class="when">Декабрь 2026</div>
+        <h3>Топор, нож и жар костра</h3>
+        <p>Возьми топор и руби сухое дерево: от него останется бревно, а бревно раскалывается на поленья и щепу для растопки. Куст отдаёт палки, пока они в нём не закончатся. Ножом режь куртку на лоскуты для бинтов, верёвку пополам, мясо на куски, которые жарятся быстрее. Ножом же заостряется палка, а если подержать её у огня, острие станет твёрдым. Нет топора — сгодится и острый камень, только работа пойдёт медленнее.</p>
+      </div>
+    </article>
+
+
+    <article class="post">
       <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="400" height="220" fill="#1b1720"/>
         <ellipse cx="120" cy="170" rx="110" ry="40" fill="#ff7a1a" opacity=".16"/>
@@ -284,7 +313,7 @@ footer b{color:var(--text)}
       </div>
     </article>
 
-    <article class="post">
+    <article class="post old">
       <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2433"/><stop offset="1" stop-color="#5a3a28"/></linearGradient></defs>
         <rect width="400" height="220" fill="url(#nsky)"/>
@@ -303,7 +332,7 @@ footer b{color:var(--text)}
       </div>
     </article>
 
-    <article class="post">
+    <article class="post old">
       <svg class="pic" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="300" height="150" fill="#1d1820"/>
         <ellipse cx="150" cy="120" rx="140" ry="60" fill="#ff7a1a" opacity=".18"/>
@@ -319,7 +348,7 @@ footer b{color:var(--text)}
       </div>
     </article>
 
-    <article class="post">
+    <article class="post old">
       <svg class="pic" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="300" height="150" fill="#1b2026"/>
         <g transform="translate(30 30)">
@@ -338,7 +367,7 @@ footer b{color:var(--text)}
       </div>
     </article>
 
-    <article class="post">
+    <article class="post old">
       <svg class="pic" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="300" height="150" fill="#221d18"/>
         <g transform="translate(40 40)"><rect x="0" y="30" width="60" height="10" rx="4" fill="#a4552a"/><path d="M0 30 L10 0 L18 0 L10 30Z" fill="#a4552a"/><path d="M60 30 L50 0 L42 0 L50 30Z" fill="#a4552a"/><path d="M4 40 L2 72 M56 40 L58 72" stroke="#a4552a" stroke-width="6"/></g>
@@ -354,6 +383,7 @@ footer b{color:var(--text)}
     </article>
 
   </div>
+  <button class="more-news" id="moreNews" type="button" aria-expanded="false">Более ранние новости</button>
 </section>
 
 <!-- ================= WORLD ================= -->
@@ -412,7 +442,7 @@ footer b{color:var(--text)}
     <div class="card"><svg viewBox="0 0 64 64"><use href="#i-anim"/></svg><div><h3>Живые руки</h3><p>Персонаж будет копать, рубить, есть и мастерить на твоих глазах, а не только двигать полоски.</p></div></div>
     <div class="card"><svg viewBox="0 0 64 64"><use href="#i-sound"/></svg><div><h3>Голос мира</h3><p>Треск костра, шорох шагов по гравию и траве, ветер в руинах и звуки ночи.</p></div></div>
     <div class="card"><svg viewBox="0 0 64 64"><use href="#i-animal"/></svg><div><h3>Первые опасности</h3><p>Чтобы держать огонь горящим было зачем.</p></div></div>
-    <div class="card"><svg viewBox="0 0 64 64"><use href="#i-craft"/></svg><div><h3>Топор за работой</h3><p>Рубить деревья, разделывать добычу и греть то, что требует жара.</p></div></div>
+    <div class="card"><svg viewBox="0 0 64 64"><use href="#i-voxel"/></svg><div><h3>Земля по-настоящему</h3><p>Вынутая лопатой земля не пропадает: её придётся куда-то ссыпать или увезти.</p></div></div>
   </div>
 </section>
 </main>
@@ -450,6 +480,10 @@ footer b{color:var(--text)}
 </svg>
 
 <script>
+(function(){var l=document.getElementById('newsList'),b=document.getElementById('moreNews');
+if(!l.querySelector('.post.old'))b.hidden=true;
+b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Свернуть':'Более ранние новости';});})();
+
 // d — уже в игре, p — в работе, t — впереди
 const CHAPTERS = [
  {id:"ch1", n:1, title:"Первая искра", sub:"Пережить первые ночи с другом: палки, огонь, еда и кров",
@@ -486,9 +520,9 @@ const CHAPTERS = [
      ["t","Можно передать вещь другу прямо в руки."]],
      result:"носишь вещи, раскладываешь их и делишься с другом."},
    {t:"Мастерство из всего", icon:"craft", about:"Важно не то, что это за вещь, а то, какая она: острая, твёрдая, гибкая.", items:[
-     ["p","Соединяй, поджигай, разбирай и ломай. Скоро можно будет ещё рубить деревья, разделывать туши и нагревать."],
+     ["d","Соединяй, поджигай, разбирай и ломай, руби, режь и нагревай."],
      ["d","Всё под рукой: что держишь, тем и работаешь, а колёсиком мыши выбираешь, что именно сделать."],
-     ["t","Руби сухие деревья и кусты, раскалывай брёвна на поленья и щепу, режь ткань на лоскуты и мясо на куски, заостряй палки и закаляй их у огня."],
+     ["d","Руби сухие деревья и кусты, раскалывай брёвна на поленья и щепу, режь ткань на лоскуты и мясо на куски, заостряй палки и закаляй их у огня."],
      ["d","Каждая вещь из чего-то сделана, и её можно разобрать на эти части."],
      ["d","Стул разбирается на доски и гвозди. Если его сломать, часть пропадёт, а сколько — зависит от инструмента."],
      ["d","Наломай палок, высеки искру кремнём и разведи костёр."],
