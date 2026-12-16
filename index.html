@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1114">
+<title>Искра знания — дорожная карта</title>
+<meta name="claude:search" content="Дорожная карта игры на выживание «Искра знания» для игроков. Тёмная страница с ночной сценой у костра, новостями разработки, описанием мира и путём игры по главам с полосками прогресса. Похожа на страницу планов и анонсов игры в раннем доступе.">
+<style>
+:root{
+  --bg:#0f1114; --bg2:#16191e; --card:#1b1f26; --line:#2a303a;
+  --text:#e7e2d9; --muted:#9a9488; --ember:#ff8a2b; --ember2:#ffc35a;
+  --done:#5fbf73; --part:#f0b43c; --todo:#6b7280; --rust:#a4552a;
+  --pad:clamp(16px,4vw,24px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+a{color:var(--ember2)}
+img,svg{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+p,li,h1,h2,h3,blockquote{overflow-wrap:break-word}
+
+/* ---------- hero ---------- */
+header.hero{position:relative;min-height:min(88vh,680px);display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;border-bottom:1px solid var(--line)}
+header.hero svg.scene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero-text{position:relative;z-index:1;text-align:center;padding:clamp(48px,11vh,96px) var(--pad) 230px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.08em;color:var(--ember2);
+  background:rgba(255,138,43,.12);border:1px solid rgba(255,138,43,.45);padding:5px 14px;border-radius:999px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--ember);box-shadow:0 0 10px var(--ember);animation:pulse 1.4s ease-in-out infinite alternate}
+.hero-text h1{margin:.25em 0 .15em;font-size:clamp(40px,10vw,92px);line-height:1.05;font-weight:800;letter-spacing:.02em;
+  background:linear-gradient(180deg,#fff3dc,#ffb15a 60%,#d4602a);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 28px rgba(255,138,43,.25))}
+.hero-text p{max-width:720px;margin:0 auto;color:#e2dbcf;font-size:clamp(16px,2.2vw,20px);text-shadow:0 2px 12px #000}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;text-decoration:none;padding:11px 20px;border-radius:12px;font-weight:600;font-size:15px}
+.btn.main{background:linear-gradient(180deg,#ffb15a,#e5661f);color:#1a0f06;box-shadow:0 6px 24px rgba(255,138,43,.35)}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:rgba(15,17,20,.6)}
+.spark{animation:rise linear infinite;opacity:0}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),-260px);opacity:0}}
+.flame{transform-origin:50% 100%;animation:flick 1.2s ease-in-out infinite alternate}
+@keyframes flick{0%{transform:scaleY(1) skewX(0)}50%{transform:scaleY(1.08) skewX(-3deg)}100%{transform:scaleY(.94) skewX(3deg)}}
+.glow{animation:pulse 2.4s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.55}to{opacity:.95}}
+
+/* ---------- nav ---------- */
+nav.top{position:sticky;top:0;z-index:10;background:rgba(15,17,20,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.top .wrap::-webkit-scrollbar{display:none}
+nav.top a{white-space:nowrap;text-decoration:none;color:var(--text);padding:6px 12px;border-radius:999px;font-size:14px;border:1px solid transparent}
+nav.top a:hover{border-color:var(--line);background:var(--card)}
+
+section{padding:clamp(40px,7vw,64px) 0 16px;scroll-margin-top:50px}
+h2{font-size:clamp(24px,4.5vw,32px);line-height:1.2;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 26px;max-width:820px;font-size:clamp(15px,2vw,17px)}
+
+/* ---------- news ---------- */
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.post{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.post svg.pic{display:block;width:100%;height:150px}
+.post .txt{padding:16px 18px 20px}
+.post .when{font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.post h3{margin:4px 0 8px;font-size:19px;line-height:1.3}
+.post p{margin:0;color:#d3ccbf;font-size:15px}
+.post .new{position:absolute;top:12px;left:12px;font-size:11.5px;font-weight:700;letter-spacing:.1em;padding:3px 10px;border-radius:999px;background:var(--ember);color:#1a0f06}
+.post.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.post.big svg.pic{height:100%;min-height:220px}
+.post.big .txt{padding:24px 26px;align-self:center}
+.post.big h3{font-size:clamp(21px,3vw,26px)}
+.post.big p{font-size:16px}
+
+/* ---------- world ---------- */
+.world{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.wcard svg{display:block;width:100%;height:120px}
+.wcard div{padding:14px 18px 18px}
+.wcard h3{margin:0 0 6px;font-size:17px}
+.wcard p{margin:0;color:#cfc8bb;font-size:15px}
+
+/* ---------- pillars ---------- */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.pillar{background:linear-gradient(160deg,#20242c,#16191e);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.pillar svg{flex:none;width:46px;height:46px}
+.pillar h3{margin:0 0 4px;font-size:17px}
+.pillar p{margin:0;color:#cfc8bb;font-size:15px}
+
+/* ---------- progress ---------- */
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.d{background:var(--done)}.p{background:var(--part)}.t{background:var(--todo)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:18px}
+.stat{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;position:relative;text-decoration:none;color:inherit}
+.stat:hover{border-color:#4a3020}
+.stat h3{margin:0;font-size:17px;padding-right:70px}
+.stat .sub{color:var(--muted);font-size:13.5px;padding-right:60px}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#262b33;margin:14px 0 0}
+.bar span{display:block;height:100%}
+.bar .d{background:var(--done)}.bar .p{background:var(--part)}
+.stat .big{position:absolute;right:16px;top:12px;font-size:28px;font-weight:800;color:var(--ember2)}
+
+/* ---------- chapters ---------- */
+.chapter{margin-top:34px}
+.chead{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.cbadge{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1.1;text-align:center;
+  background:linear-gradient(140deg,#3a2414,#1d1f25);border:1px solid #4a3020;color:var(--ember2)}
+.cbadge b{display:block;font-size:24px}
+.chead h2{margin:0}
+.chead .sub{color:var(--muted);font-size:15px}
+.timeline{position:relative;padding-left:30px}
+.timeline:before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--ember),var(--line) 40%)}
+.stage{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;display:grid;grid-template-columns:88px minmax(0,1fr);overflow:visible}
+.stage:before{content:"";position:absolute;left:-26px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--todo);box-shadow:0 0 0 4px var(--bg)}
+.stage.st-d:before{background:var(--done)}.stage.st-p:before{background:var(--part);box-shadow:0 0 0 4px var(--bg),0 0 14px var(--part)}
+.stage .ico{background:linear-gradient(160deg,#232831,#171a20);display:flex;align-items:flex-start;justify-content:center;padding-top:18px;border-right:1px solid var(--line);border-radius:16px 0 0 16px}
+.stage .ico svg{width:56px;height:56px}
+.stage .body{padding:16px 20px 14px;min-width:0}
+.stage h3{margin:0;font-size:19px;line-height:1.3;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.tag{font-size:12px;padding:2px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+.tag.d{background:rgba(95,191,115,.15);color:var(--done);border:1px solid rgba(95,191,115,.4)}
+.tag.p{background:rgba(240,180,60,.13);color:var(--part);border:1px solid rgba(240,180,60,.4)}
+.tag.t{background:rgba(107,114,128,.15);color:#a8adb6;border:1px solid rgba(107,114,128,.4)}
+.stage .about{margin:6px 0 0;color:#cfc8bb;font-size:15px}
+ul.items{list-style:none;margin:10px 0 0;padding:0}
+ul.items li{position:relative;padding:7px 0 7px 24px;border-top:1px dashed #2a2f38;font-size:15px}
+ul.items li:first-child{border-top:none}
+ul.items li:before{content:"";position:absolute;left:2px;top:14px;width:10px;height:10px;border-radius:50%;background:#3a3f48}
+ul.items li.s-d:before{background:var(--done)}ul.items li.s-p:before{background:var(--part)}
+ul.items li.s-t:before{background:transparent;border:2px solid var(--todo);width:6px;height:6px}
+.result{margin-top:10px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,rgba(255,138,43,.12),transparent);border-left:3px solid var(--ember);font-size:15px}
+.result b{color:var(--ember2)}
+details{margin-top:6px}
+details summary{cursor:pointer;color:var(--ember2);font-size:14px;list-style:none;padding:4px 0}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"▸ "}details[open] summary:before{content:"▾ "}
+
+/* ---------- soon ---------- */
+.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.soon .card{background:var(--card);border:1px dashed #4a3020;border-radius:16px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.soon svg{flex:none;width:44px;height:44px}
+.soon h3{margin:0 0 4px;font-size:16.5px}
+.soon p{margin:0;color:#cfc8bb;font-size:14.5px}
+
+footer{margin-top:60px;padding:30px var(--pad) calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+footer b{color:var(--text)}
+
+@media (max-width:760px){
+  .post.big{grid-template-columns:1fr}
+  .post.big svg.pic{min-height:0;height:170px}
+  .post.big .txt{padding:16px 18px 20px}
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .stage .ico{border-right:none;border-bottom:1px solid var(--line);border-radius:16px 16px 0 0;padding:10px 16px;justify-content:flex-start}
+  .stage .ico svg{width:40px;height:40px}
+  .stage .body{padding:14px 16px 12px}
+  .timeline{padding-left:20px}.timeline:before{left:5px}.stage:before{left:-20px}
+  .chead{gap:12px}.cbadge{width:52px;height:52px}
+  .hero-text{padding-bottom:190px}
+}
+@media (prefers-reduced-motion:reduce){.spark,.flame,.glow,.badge i{animation:none}.spark{opacity:.8}}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+<svg class="scene" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0d18"/><stop offset=".55" stop-color="#1d1a2b"/><stop offset=".85" stop-color="#4a2a22"/><stop offset="1" stop-color="#6b3a24"/>
+    </linearGradient>
+    <radialGradient id="fireglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffb347" stop-opacity=".75"/><stop offset=".4" stop-color="#ff7a1a" stop-opacity=".25"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a12"/><stop offset=".6" stop-color="#ffa733"/><stop offset="1" stop-color="#fff1b0"/></linearGradient>
+    <radialGradient id="moon" cx="40%" cy="40%"><stop offset="0" stop-color="#fffbe9"/><stop offset="1" stop-color="#d9d2b8"/></radialGradient>
+  </defs>
+  <rect width="1600" height="640" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".7">
+    <circle cx="120" cy="60" r="1.4"/><circle cx="260" cy="130" r="1"/><circle cx="380" cy="40" r="1.6"/><circle cx="520" cy="110" r="1"/>
+    <circle cx="700" cy="50" r="1.2"/><circle cx="880" cy="90" r="1"/><circle cx="1010" cy="35" r="1.5"/><circle cx="1180" cy="120" r="1"/>
+    <circle cx="1320" cy="60" r="1.3"/><circle cx="1480" cy="140" r="1"/><circle cx="60" cy="190" r="1"/><circle cx="1540" cy="40" r="1.2"/>
+    <circle cx="640" cy="170" r=".9"/><circle cx="960" cy="180" r=".9"/><circle cx="1400" cy="210" r=".9"/><circle cx="330" cy="220" r=".9"/>
+  </g>
+  <circle cx="1290" cy="150" r="46" fill="url(#moon)" opacity=".9"/>
+  <circle cx="1275" cy="140" r="7" fill="#cfc7a8" opacity=".6"/><circle cx="1305" cy="168" r="5" fill="#cfc7a8" opacity=".5"/>
+  <path fill="#251f2c" d="M0 470 L0 380 L60 380 L60 330 L110 330 L110 395 L170 395 L170 300 L200 290 L230 300 L230 410 L300 410 L300 350 L330 340 L360 352 L360 420 L430 420 L430 270 L470 262 L490 280 L490 400 L560 400 L560 340 L620 340 L620 380 L690 380 L690 300 L720 300 L735 320 L750 300 L760 410 L840 410 L840 330 L900 320 L900 395 L980 395 L980 250 L1010 240 L1040 255 L1040 300 L1060 310 L1060 405 L1130 405 L1130 350 L1190 350 L1200 330 L1210 360 L1210 410 L1280 410 L1280 320 L1330 320 L1330 390 L1400 390 L1400 290 L1440 280 L1460 300 L1460 420 L1530 420 L1530 360 L1600 360 L1600 470 Z"/>
+  <g fill="#3a2f2e" opacity=".9">
+    <rect x="440" y="290" width="8" height="10"/><rect x="460" y="320" width="8" height="10"/><rect x="990" y="270" width="8" height="10"/><rect x="1015" y="300" width="8" height="10"/><rect x="1410" y="310" width="8" height="10"/>
+  </g>
+  <path fill="#17141a" d="M0 640 L0 500 C200 470 380 520 560 495 C760 470 900 520 1100 500 C1280 482 1440 515 1600 495 L1600 640 Z"/>
+  <g transform="translate(220 470)" fill="#0f0d12">
+    <path d="M0 40 L20 18 L70 12 L110 20 L140 40 L140 52 L0 52 Z"/><circle cx="28" cy="54" r="11"/><circle cx="112" cy="54" r="11" opacity=".5"/>
+  </g>
+  <g stroke="#0f0d12" stroke-width="7" stroke-linecap="round" fill="none" transform="translate(1340 400)">
+    <path d="M0 110 L4 30 M4 60 L-30 20 M3 45 L30 5 M-15 38 L-30 40 M18 25 L35 28"/>
+  </g>
+  <g transform="translate(800 540)">
+    <ellipse class="glow" cx="0" cy="0" rx="300" ry="170" fill="url(#fireglow)"/>
+    <g fill="#2a1a12" stroke="#120c09" stroke-width="2">
+      <rect x="-60" y="2" width="120" height="12" rx="6" transform="rotate(14)"/>
+      <rect x="-60" y="2" width="120" height="12" rx="6" transform="rotate(-14)"/>
+    </g>
+    <g fill="#3a3a3e"><circle cx="-70" cy="18" r="10"/><circle cx="-45" cy="24" r="9"/><circle cx="70" cy="18" r="10"/><circle cx="45" cy="24" r="9"/></g>
+    <path class="flame" d="M-34 8 C-44 -30 -10 -50 -8 -92 C8 -60 30 -50 30 -20 C34 -36 44 -38 40 -54 C58 -30 50 0 34 8 Z" fill="url(#fl)"/>
+    <path class="flame" style="animation-delay:-.5s" d="M-16 8 C-20 -16 0 -30 2 -56 C14 -36 22 -22 16 8 Z" fill="#fff1b0" opacity=".85"/>
+    <g fill="#ffd27a">
+      <circle class="spark" cx="-6" cy="-60" r="2.4" style="--dx:-30px;animation-duration:3.2s"/>
+      <circle class="spark" cx="8" cy="-70" r="1.8" style="--dx:40px;animation-duration:2.6s;animation-delay:-.8s"/>
+      <circle class="spark" cx="0" cy="-50" r="2" style="--dx:10px;animation-duration:3.6s;animation-delay:-1.6s"/>
+      <circle class="spark" cx="-14" cy="-40" r="1.6" style="--dx:-60px;animation-duration:2.9s;animation-delay:-2.2s"/>
+      <circle class="spark" cx="16" cy="-45" r="2.2" style="--dx:70px;animation-duration:3.9s;animation-delay:-.3s"/>
+      <circle class="spark" cx="4" cy="-80" r="1.5" style="--dx:-10px;animation-duration:2.4s;animation-delay:-1.1s"/>
+    </g>
+  </g>
+  <g fill="#0b090d">
+    <g transform="translate(640 455)"><circle cx="0" cy="0" r="13"/><path d="M-16 16 Q0 8 16 16 L22 90 L-22 90 Z"/><path d="M14 22 L34 58 L28 62 L10 34Z"/></g>
+    <g transform="translate(965 468)"><circle cx="0" cy="0" r="12"/><path d="M-15 15 Q0 8 15 15 L18 78 L-18 78 Z"/><rect x="-28" y="20" width="8" height="58" rx="3" transform="rotate(-12)"/></g>
+  </g>
+</svg>
+<div class="hero-text">
+  <span class="badge"><i></i>В разработке · дорожная карта</span>
+  <h1>Искра знания</h1>
+  <p>Прошло триста лет после ядерной войны. Люди одичали, города рассыпались в руины. В тебе, одном из одичавших, проснулась искра разума. Выживай, мастери из всего, что найдёшь, собирай знания старого мира — и верни людям разум.</p>
+  <div class="cta"><a class="btn main" href="#news">Что нового</a><a class="btn ghost" href="#road">Весь путь игры</a></div>
+</div>
+</header>
+
+<nav class="top"><div class="wrap">
+  <a href="#news">Новости</a><a href="#world">Мир</a><a href="#pillars">Чем особенная</a><a href="#road">Путь</a>
+  <a href="#ch1">Первая искра</a><a href="#ch2">Живой мир</a><a href="#ch3">Пробуждение</a><a href="#ch4">Большой мир</a><a href="#soon">Скоро</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ================= NEWS ================= -->
+<section id="news">
+  <h2>Новости разработки</h2>
+  <p class="lead">Свежее из мастерской: что уже можно потрогать в игре.</p>
+  <div class="news">
+
+    <article class="post big">
+      <span class="new">НОВОЕ</span>
+      <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2433"/><stop offset="1" stop-color="#5a3a28"/></linearGradient></defs>
+        <rect width="400" height="220" fill="url(#nsky)"/>
+        <path d="M0 120 L400 120 L400 220 L0 220Z" fill="#6b4a2e"/>
+        <path d="M0 150 H400" stroke="#8a6a3e" stroke-width="5" opacity=".7"/><path d="M0 185 H400" stroke="#5d626b" stroke-width="10" opacity=".8"/>
+        <path d="M40 120 L60 150 L130 150 L150 120Z" fill="#241a14"/>
+        <path d="M200 120 C205 160 270 165 280 120Z" fill="#241a14"/>
+        <path d="M300 120 L320 120 L320 132 L340 132 L340 144 L360 144 L360 120 L400 120 L400 156 L300 156Z" fill="#3a2a1e"/>
+        <g transform="translate(110 40)"><circle r="9" fill="#0b090d"/><path d="M-11 11 Q0 5 11 11 L14 66 L-14 66Z" fill="#0b090d"/><rect x="12" y="6" width="5" height="64" rx="2" transform="rotate(28 14 38)" fill="#a4552a"/><path d="M40 62 L30 76 L42 82 L50 68Z" fill="#c9ccd2"/></g>
+        <g fill="#8a6a3e"><circle cx="168" cy="104" r="4"/><circle cx="178" cy="96" r="3"/><circle cx="160" cy="92" r="2.5"/></g>
+      </svg>
+      <div class="txt">
+        <div class="when">Декабрь 2026</div>
+        <h3>Лопату в руки: земля теперь копается</h3>
+        <p>Бери лопату и рой где хочешь: ямы, траншеи, ниши в склоне. Хочешь ровные стенки и ступени — копай «кубом». А если нужна ровная площадка под дом, лопата срежет бугры и досыплет ямы до уровня твоих ног. Внизу под землёй глина, песок и камень, причём камень лопатой не возьмёшь. Кто стоит рядом, видит ту же самую яму.</p>
+      </div>
+    </article>
+
+    <article class="post">
+      <span class="new">НОВОЕ</span>
+      <svg class="pic" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="300" height="150" fill="#1d1820"/>
+        <ellipse cx="150" cy="120" rx="140" ry="60" fill="#ff7a1a" opacity=".18"/>
+        <g fill="#2a1a12"><rect x="95" y="112" width="110" height="10" rx="5" transform="rotate(10 150 117)"/><rect x="95" y="112" width="110" height="10" rx="5" transform="rotate(-10 150 117)"/></g>
+        <path class="flame" d="M128 116 C118 86 144 74 146 40 C158 66 176 74 176 98 C180 86 188 84 186 72 C200 92 194 112 180 118Z" fill="#ff8a2b"/>
+        <path class="flame" style="animation-delay:-.4s" d="M140 118 C136 100 150 90 152 72 C162 88 166 100 160 118Z" fill="#fff1b0"/>
+        <g fill="#e0582a"><circle cx="60" cy="126" r="7"/><circle cx="74" cy="132" r="5"/></g><g fill="#8b8681"><circle cx="232" cy="128" r="7"/><circle cx="246" cy="132" r="5"/><circle cx="240" cy="122" r="4"/></g>
+      </svg>
+      <div class="txt">
+        <div class="when">Декабрь 2026</div>
+        <h3>Костёр, который живёт своей жизнью</h3>
+        <p>Подкладывай дрова, и они прогорят одно за другим. Котелок ставится прямо на огонь, рядом можно жарить мясо. Всё, что бросишь в пламя, сгорит: дерево оставит угли, ткань рассыплется золой. А ветер со временем развеет золу.</p>
+      </div>
+    </article>
+
+    <article class="post">
+      <svg class="pic" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="300" height="150" fill="#1b2026"/>
+        <g transform="translate(30 30)">
+          <rect width="240" height="90" rx="10" fill="#262b33" stroke="#3a404a"/>
+          <g fill="#4b5a3a"><rect x="12" y="12" width="40" height="66" rx="5"/></g>
+          <rect x="64" y="12" width="66" height="30" rx="5" fill="#7a5a3a"/><rect x="64" y="48" width="30" height="30" rx="5" fill="#8a8f98"/>
+          <rect x="100" y="48" width="30" height="30" rx="5" fill="#a4552a"/>
+          <rect x="142" y="12" width="86" height="66" rx="5" fill="#2e333c" stroke="#ffc35a" stroke-dasharray="5 4"/>
+          <g transform="translate(160 26)"><rect width="50" height="7" rx="3" fill="#5fbf73"/><rect y="14" width="36" height="7" rx="3" fill="#f0b43c"/><rect y="28" width="18" height="7" rx="3" fill="#c8553d"/></g>
+        </g>
+      </svg>
+      <div class="txt">
+        <div class="when">Декабрь 2026</div>
+        <h3>Рюкзак, в котором хочется копаться</h3>
+        <p>Вещи раскладываются по клеткам, как в настоящем рюкзаке: длинная палка ложится полоской, камень квадратом, всё можно повернуть. На пояс и разгрузку вешаются подсумки, кобура и чехлы, сумки бывают внутри сумок. Вещи стареют: целая станет поношенной, потом повреждённой, а в конце сломается.</p>
+      </div>
+    </article>
+
+    <article class="post">
+      <svg class="pic" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="300" height="150" fill="#221d18"/>
+        <g transform="translate(40 40)"><rect x="0" y="30" width="60" height="10" rx="4" fill="#a4552a"/><path d="M0 30 L10 0 L18 0 L10 30Z" fill="#a4552a"/><path d="M60 30 L50 0 L42 0 L50 30Z" fill="#a4552a"/><path d="M4 40 L2 72 M56 40 L58 72" stroke="#a4552a" stroke-width="6"/></g>
+        <path d="M120 75 H150" stroke="#ffc35a" stroke-width="4" stroke-linecap="round"/><path d="M144 66 L154 75 L144 84" fill="none" stroke="#ffc35a" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#c48a52"><rect x="175" y="40" width="80" height="10" rx="3"/><rect x="175" y="58" width="80" height="10" rx="3"/><rect x="175" y="76" width="80" height="10" rx="3"/></g>
+        <g fill="#c9ccd2"><rect x="180" y="100" width="3" height="16"/><rect x="192" y="100" width="3" height="16"/><rect x="204" y="100" width="3" height="16"/><rect x="216" y="100" width="3" height="16"/></g>
+      </svg>
+      <div class="txt">
+        <div class="when">Декабрь 2026</div>
+        <h3>Из всего что-нибудь да выйдет</h3>
+        <p>Острый камень, палка и верёвка дают каменный топор, а его качество зависит от того, из чего ты его собрал. Старый стул можно разобрать на доски и гвозди, а можно просто разломать, но тогда часть пропадёт. Хорошая вещь требует времени.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= WORLD ================= -->
+<section id="world">
+  <h2>Мир игры</h2>
+  <p class="lead">Триста лет назад мир сгорел в ядерной войне. Одни выжившие держались за разум, другие сдались, и их потомки одичали. Сегодня в руинах живут и те, и другие.</p>
+  <div class="world">
+    <div class="wcard">
+      <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#2b2230"/><path d="M0 120 L0 70 L30 70 L30 40 L55 40 L60 55 L70 35 L80 50 L80 120 Z M90 120 L90 55 L130 55 L130 80 L150 80 L150 30 L170 25 L180 45 L180 120 Z M190 120 L190 60 L220 60 L230 75 L240 50 L260 50 L260 120 Z M270 120 L270 80 L300 80 L300 120 Z" fill="#141118"/><g fill="#ffb15a" opacity=".6"><rect x="40" y="60" width="5" height="6"/><rect x="160" y="50" width="5" height="6"/></g></svg>
+      <div><h3>Руины старого мира</h3><p>Города, дома, брошенные машины, склады. Всё, что осталось, можно разобрать на части. А среди обломков попадаются книги и записи, которые хранят забытые знания.</p></div>
+    </div>
+    <div class="wcard">
+      <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#2a2318"/><g fill="#120f0b"><path d="M60 120 L95 50 L130 120 Z"/><path d="M150 120 L180 62 L210 120 Z"/></g><g stroke="#120f0b" stroke-width="4"><line x1="95" y1="50" x2="88" y2="36"/><line x1="95" y1="50" x2="102" y2="36"/></g><circle cx="245" cy="100" r="10" fill="#ff7a1a" opacity=".8"/><g fill="#120f0b"><circle cx="30" cy="70" r="7"/><rect x="24" y="77" width="12" height="30" rx="4"/></g></svg>
+      <div><h3>Одичавшие</h3><p>Это не звери, а люди, забывшие, кем были. Они глупы, но злы и опасны. Живут племенами в шалашах среди руин, охотятся, растят детей. Это главная угроза, но не единственная.</p></div>
+    </div>
+    <div class="wcard">
+      <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="sp" cx="50%" cy="50%"><stop offset="0" stop-color="#fff1b0"/><stop offset=".3" stop-color="#ff8a2b" stop-opacity=".7"/><stop offset="1" stop-color="#ff8a2b" stop-opacity="0"/></radialGradient></defs><rect width="300" height="120" fill="#1b1a26"/><circle cx="150" cy="60" r="55" fill="url(#sp)"/><g fill="#0d0c12"><circle cx="150" cy="38" r="13"/><path d="M132 120 L135 62 Q150 52 165 62 L168 120 Z"/></g><circle cx="150" cy="38" r="4" fill="#ffd27a"/></svg>
+      <div><h3>Искра</h3><p>Ты один из одичавших, в ком вдруг проснулся разум. Погибнешь — и искра перейдёт в другого дикаря и разбудит его. Так каждый игрок шаг за шагом пробуждает мир.</p></div>
+    </div>
+    <div class="wcard">
+      <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#18221c"/><path d="M20 90 L280 90" stroke="#2f3a33" stroke-width="2"/><path d="M20 90 C80 88 110 40 150 40 C190 40 220 88 280 85" stroke="#5fbf73" stroke-width="3" fill="none"/><path d="M20 90 C80 92 110 110 150 108 C190 106 220 96 280 98" stroke="#c8553d" stroke-width="3" fill="none" stroke-dasharray="6 5"/><text x="150" y="30" fill="#5fbf73" font-size="11" text-anchor="middle" font-family="Arial">пробуждение</text><text x="240" y="114" fill="#c8553d" font-size="11" text-anchor="middle" font-family="Arial">упадок</text></svg>
+      <div><h3>Судьба края</h3><p>Записанные знания, приручённые дикари и выросшие среди людей дети делают край разумнее. Разрушение и сожжённые библиотеки тянут его обратно во тьму. Каким он станет, решают игроки.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PILLARS ================= -->
+<section id="pillars">
+  <h2>Чем эта игра особенная</h2>
+  <p class="lead">То, ради чего всё затевается.</p>
+  <div class="pillars">
+    <div class="pillar"><svg viewBox="0 0 64 64"><use href="#i-craft"/></svg><div><h3>Мастери из всего</h3><p>Здесь нет списка рецептов, которые надо зубрить. Острое режет, твёрдое бьёт, сухое горит. Подумай, что у тебя есть, и попробуй.</p></div></div>
+    <div class="pillar"><svg viewBox="0 0 64 64"><use href="#i-book"/></svg><div><h3>Знание дороже золота</h3><p>Умения ищут в старых книгах, получают опытом и от учителей. Знание можно записать, а книгу потерять, украсть или сжечь.</p></div></div>
+    <div class="pillar"><svg viewBox="0 0 64 64"><use href="#i-plant"/></svg><div><h3>Мир живёт и без тебя</h3><p>Лес отрастает, звери плодятся и кочуют, приходят бури и зима, а бродяги ищут, где осесть. Мир не замирает, пока тебя нет.</p></div></div>
+    <div class="pillar"><svg viewBox="0 0 64 64"><use href="#i-death"/></svg><div><h3>Смерть не конец</h3><p>После гибели тебя ждёт испытание в царстве мёртвых. Вернёшься ты уже в другом теле, а с чем вернёшься, зависит от того, как жил.</p></div></div>
+    <div class="pillar"><svg viewBox="0 0 64 64"><use href="#i-net"/></svg><div><h3>Вместе с друзьями</h3><p>Выживать можно с друзьями с самого начала. Главный противник здесь сам мир.</p></div></div>
+    <div class="pillar"><svg viewBox="0 0 64 64"><use href="#i-voxel"/></svg><div><h3>Меняй землю под собой</h3><p>Рой ямы и каналы, выравнивай площадки. Когда-нибудь ты перекроешь ручей и устроишь рисовое поле.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= ROAD ================= -->
+<section id="road">
+  <h2>Путь игры</h2>
+  <p class="lead">Игра растёт главами, и каждая глава — это уже игра, в которую можно играть. Полоски показывают, сколько сделано.</p>
+  <div class="legend"><span><i class="dot d"></i>уже в игре</span><span><i class="dot p"></i>в работе</span><span><i class="dot t"></i>впереди</span></div>
+  <div class="stats" id="stats"></div>
+</section>
+
+<div id="chapters"></div>
+
+<!-- ================= SOON ================= -->
+<section id="soon">
+  <h2>На горизонте</h2>
+  <p class="lead">То, над чем работаем в ближайшее время.</p>
+  <div class="soon">
+    <div class="card"><svg viewBox="0 0 64 64"><use href="#i-save"/></svg><div><h3>Мир, который помнит</h3><p>Выкопанные ямы, костры и вещи никуда не денутся, когда ты выйдешь из игры.</p></div></div>
+    <div class="card"><svg viewBox="0 0 64 64"><use href="#i-anim"/></svg><div><h3>Живые руки</h3><p>Персонаж будет копать, рубить, есть и мастерить на твоих глазах, а не только двигать полоски.</p></div></div>
+    <div class="card"><svg viewBox="0 0 64 64"><use href="#i-sound"/></svg><div><h3>Голос мира</h3><p>Треск костра, шорох шагов по гравию и траве, ветер в руинах и звуки ночи.</p></div></div>
+    <div class="card"><svg viewBox="0 0 64 64"><use href="#i-animal"/></svg><div><h3>Первые опасности</h3><p>Чтобы держать огонь горящим было зачем.</p></div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b>Искра знания</b> · дорожная карта · обновлено <span id="upd">16.12.2026</span><br>
+  Игра в разработке. Картинки на странице — это иллюстрации, а не кадры из игры. Планы и порядок работ могут меняться.
+</footer>
+
+<!-- ================= ICONS ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-setup" viewBox="0 0 64 64"><circle cx="32" cy="32" r="14" fill="none" stroke="#ffc35a" stroke-width="5"/><g stroke="#ffc35a" stroke-width="6" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="13"/><line x1="32" y1="51" x2="32" y2="58"/><line x1="6" y1="32" x2="13" y2="32"/><line x1="51" y1="32" x2="58" y2="32"/><line x1="14" y1="14" x2="19" y2="19"/><line x1="45" y1="45" x2="50" y2="50"/><line x1="14" y1="50" x2="19" y2="45"/><line x1="45" y1="19" x2="50" y2="14"/></g><circle cx="32" cy="32" r="5" fill="#ff8a2b"/></symbol>
+    <symbol id="i-net" viewBox="0 0 64 64"><circle cx="20" cy="20" r="8" fill="#ffc35a"/><path d="M6 50 Q20 26 34 50Z" fill="#ffc35a"/><circle cx="44" cy="20" r="8" fill="#ff8a2b"/><path d="M30 50 Q44 26 58 50Z" fill="#ff8a2b"/><path d="M14 58 H50" stroke="#5fbf73" stroke-width="3" stroke-dasharray="4 4"/></symbol>
+    <symbol id="i-items" viewBox="0 0 64 64"><rect x="8" y="10" width="7" height="46" rx="3" transform="rotate(-25 12 33)" fill="#a4552a"/><path d="M30 46 C28 34 40 28 50 32 C60 36 58 52 46 54 C36 56 31 52 30 46Z" fill="#8a8f98"/><path d="M36 40 L44 38" stroke="#5d626b" stroke-width="2"/></symbol>
+    <symbol id="i-voxel" viewBox="0 0 64 64"><path d="M4 30 L60 30 L60 60 L4 60Z" fill="#6b4a2e"/><path d="M4 44 H60" stroke="#8a6a3e" stroke-width="3"/><path d="M4 54 H60" stroke="#5d626b" stroke-width="4"/><path d="M18 30 C20 42 36 42 38 30Z" fill="#1b1f26"/><rect x="40" y="4" width="5" height="26" rx="2" transform="rotate(20 42 17)" fill="#a4552a"/><path d="M44 26 L36 36 L44 40 L50 30Z" fill="#c9ccd2"/></symbol>
+    <symbol id="i-inv" viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="44" rx="8" fill="#4b5a3a"/><path d="M22 14 C22 4 42 4 42 14" fill="none" stroke="#4b5a3a" stroke-width="5"/><g stroke="#2e3824" stroke-width="2"><line x1="10" y1="29" x2="54" y2="29"/><line x1="10" y1="43" x2="54" y2="43"/><line x1="25" y1="14" x2="25" y2="58"/><line x1="39" y1="14" x2="39" y2="58"/></g><rect x="26" y="30" width="12" height="12" fill="#ffc35a"/></symbol>
+    <symbol id="i-craft" viewBox="0 0 64 64"><rect x="28" y="12" width="7" height="48" rx="3" transform="rotate(30 31 36)" fill="#a4552a"/><path d="M14 12 C26 6 40 10 42 20 L30 28 C24 22 18 20 14 12Z" fill="#8a8f98"/><path d="M28 22 L36 18" stroke="#e7e2d9" stroke-width="2"/><path d="M33 26 L37 30" stroke="#c9a26a" stroke-width="3"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 64 64"><path d="M20 50 C10 34 26 26 28 8 C38 22 48 26 44 42 C50 38 50 32 48 28 C58 38 54 52 42 54Z" fill="#ff8a2b"/><path d="M28 52 C24 44 30 38 32 30 C38 38 42 44 36 52Z" fill="#fff1b0"/><g fill="#a4552a"><rect x="8" y="52" width="48" height="6" rx="3" transform="rotate(8 32 55)"/><rect x="8" y="52" width="48" height="6" rx="3" transform="rotate(-8 32 55)"/></g></symbol>
+    <symbol id="i-save" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="6" fill="#3b6ea5"/><rect x="18" y="8" width="26" height="16" fill="#cfd6df"/><rect x="34" y="11" width="6" height="10" fill="#3b6ea5"/><rect x="16" y="34" width="32" height="18" rx="2" fill="#e7e2d9"/></symbol>
+    <symbol id="i-anim" viewBox="0 0 64 64"><circle cx="38" cy="10" r="6" fill="#ffc35a"/><path d="M36 18 L28 36 L16 40 M28 36 L36 46 L34 60 M32 24 L44 30 L52 24 M30 30 L20 26" fill="none" stroke="#ffc35a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#ff8a2b" stroke-width="2" opacity=".7"><line x1="4" y1="20" x2="16" y2="20"/><line x1="2" y1="30" x2="12" y2="30"/></g></symbol>
+    <symbol id="i-ui" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="6" fill="#262b33" stroke="#9a9488" stroke-width="2"/><rect x="6" y="10" width="52" height="9" rx="4" fill="#3a404a"/><rect x="13" y="26" width="18" height="4" rx="2" fill="#5fbf73"/><rect x="13" y="34" width="26" height="4" rx="2" fill="#f0b43c"/><rect x="13" y="42" width="12" height="4" rx="2" fill="#c8553d"/><rect x="40" y="38" width="12" height="10" rx="2" fill="none" stroke="#ffc35a" stroke-width="2"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 64 64"><path d="M8 24 H18 L32 12 V52 L18 40 H8Z" fill="#e7e2d9"/><path d="M40 22 Q48 32 40 42 M46 14 Q60 32 46 50" fill="none" stroke="#ff8a2b" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="i-plant" viewBox="0 0 64 64"><path d="M32 6 L52 38 H40 L54 56 H10 L24 38 H12Z" fill="#3e7d4a"/><rect x="28" y="52" width="8" height="10" fill="#6b4a2e"/><path d="M8 62 C10 56 14 54 16 50 C18 56 18 58 20 62Z" fill="#5fbf73"/></symbol>
+    <symbol id="i-animal" viewBox="0 0 64 64"><path d="M10 34 C10 24 22 20 34 22 L44 14 L46 22 C52 22 56 28 54 32 L48 34 L46 50 H40 L38 40 H22 L20 50 H14 L14 40 C10 40 10 36 10 34Z" fill="#a47a4e"/><circle cx="48" cy="26" r="1.8" fill="#1b1f26"/><path d="M44 14 L40 6 M44 14 L50 8" stroke="#c9a26a" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-weather" viewBox="0 0 64 64"><path d="M14 36 C4 36 4 22 16 22 C18 10 36 8 40 18 C52 14 60 26 52 36Z" fill="#8a93a3"/><path d="M34 34 L26 48 H34 L28 62 L44 44 H36 L42 34Z" fill="#ffc35a"/><g stroke="#5d9bd6" stroke-width="3" stroke-linecap="round"><line x1="14" y1="44" x2="11" y2="52"/><line x1="22" y1="44" x2="19" y2="52"/><line x1="50" y1="42" x2="47" y2="50"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 64 64"><path d="M6 14 C16 10 26 12 32 18 C38 12 48 10 58 14 V54 C48 50 38 52 32 58 C26 52 16 50 6 54Z" fill="#7a3b2a"/><path d="M10 16 C18 14 26 16 30 20 V54 C24 50 16 49 10 50Z M34 20 C38 16 46 14 54 16 V50 C48 49 40 50 34 54Z" fill="#e8dcc0"/><g stroke="#a89a7c" stroke-width="1.5"><line x1="14" y1="26" x2="26" y2="28"/><line x1="14" y1="32" x2="26" y2="34"/><line x1="38" y1="28" x2="50" y2="26"/><line x1="38" y1="34" x2="50" y2="32"/></g><circle cx="44" cy="42" r="3" fill="#ff8a2b"/></symbol>
+    <symbol id="i-settle" viewBox="0 0 64 64"><path d="M4 34 L20 20 L36 34 V56 H4Z" fill="#a47a4e"/><path d="M28 30 L44 16 L60 30 V56 H28Z" fill="#c9a26a"/><path d="M2 36 L20 18 L38 36" fill="none" stroke="#6b4a2e" stroke-width="4"/><path d="M26 32 L44 14 L62 32" fill="none" stroke="#7a3b2a" stroke-width="4"/><rect x="12" y="42" width="8" height="14" fill="#3a2a1e"/><rect x="40" y="38" width="8" height="8" fill="#ffc35a"/></symbol>
+    <symbol id="i-water" viewBox="0 0 64 64"><path d="M2 40 H62 V62 H2Z" fill="#2c5d8a"/><path d="M2 40 Q10 36 18 40 T34 40 T50 40 T62 40" fill="none" stroke="#7fb6e3" stroke-width="3"/><rect x="26" y="22" width="12" height="40" fill="#6b4a2e"/><path d="M38 22 V62 H62 V50 Q50 46 38 50" fill="#4b8f5a" opacity=".85"/><path d="M8 24 C12 14 18 14 20 6" stroke="#5fbf73" stroke-width="3" fill="none"/></symbol>
+    <symbol id="i-death" viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="26" ry="28" fill="none" stroke="#8a7be0" stroke-width="4"/><ellipse cx="32" cy="32" rx="16" ry="18" fill="none" stroke="#b6a8ff" stroke-width="3" opacity=".6"/><circle cx="32" cy="24" r="6" fill="#e7e2d9"/><path d="M24 48 Q32 30 40 48Z" fill="#e7e2d9"/><circle cx="32" cy="24" r="2" fill="#ff8a2b"/></symbol>
+    <symbol id="i-trade" viewBox="0 0 64 64"><ellipse cx="24" cy="46" rx="16" ry="6" fill="#b8862b"/><rect x="8" y="36" width="32" height="10" fill="#d9a63a"/><ellipse cx="24" cy="36" rx="16" ry="6" fill="#ffc35a"/><ellipse cx="42" cy="28" rx="14" ry="5" fill="#b8862b"/><rect x="28" y="20" width="28" height="8" fill="#d9a63a"/><ellipse cx="42" cy="20" rx="14" ry="5" fill="#ffd27a"/></symbol>
+    <symbol id="i-map" viewBox="0 0 64 64"><path d="M4 14 L22 8 L42 14 L60 8 V50 L42 56 L22 50 L4 56Z" fill="#d9c89a"/><path d="M22 8 V50 M42 14 V56" stroke="#b3a072" stroke-width="2"/><path d="M8 40 C16 34 22 42 30 34 S46 26 56 30" fill="none" stroke="#2c5d8a" stroke-width="3"/><circle cx="16" cy="22" r="4" fill="#3e7d4a"/><circle cx="50" cy="44" r="4" fill="#3e7d4a"/><path d="M34 22 l4 4 m0 -4 l-4 4" stroke="#c8553d" stroke-width="3"/></symbol>
+    <symbol id="i-server" viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="14" rx="3" fill="#3a404a"/><rect x="12" y="25" width="40" height="14" rx="3" fill="#3a404a"/><rect x="12" y="44" width="40" height="14" rx="3" fill="#3a404a"/><g fill="#5fbf73"><circle cx="20" cy="13" r="2.5"/><circle cx="20" cy="32" r="2.5"/></g><circle cx="20" cy="51" r="2.5" fill="#ffc35a"/><g stroke="#9a9488" stroke-width="2"><line x1="30" y1="13" x2="46" y2="13"/><line x1="30" y1="32" x2="46" y2="32"/><line x1="30" y1="51" x2="46" y2="51"/></g></symbol>
+  </defs>
+</svg>
+
+<script>
+// d — уже в игре, p — в работе, t — впереди
+const CHAPTERS = [
+ {id:"ch1", n:1, title:"Первая искра", sub:"Пережить первые ночи с другом: палки, огонь, еда и кров",
+  stages:[
+   {t:"Вдвоём в новом мире", icon:"net", about:"Основа всего: ты и друг в одном мире.", items:[
+     ["d","Ходи, бегай, осматривайся. Подходи к вещам и бери их в руки."],
+     ["d","Играй вдвоём с другом с первого дня."]]},
+   {t:"У каждой вещи свой характер", icon:"items", about:"Камень тяжёлый и твёрдый, палка лёгкая и горит, тряпка мягкая и впитывает воду.", items:[
+     ["d","У каждой вещи свой вес, размер, прочность, острота и горючесть, а у еды ещё и сытость."],
+     ["d","Вещи можно поднять, бросить или положить на землю."],
+     ["d","Брошенная вещь ведёт себя как настоящая: камень катится, тряпка ложится, а скользкое съезжает по склону."]],
+     result:"подобрал камень и палку, и каждая со своими особенностями."},
+   {t:"Земля под ногами", icon:"voxel", about:"Землю можно копать, засыпать и ровнять, как в жизни.", items:[
+     ["d","Лопатой роешь ямы, траншеи и ниши, а лишнюю землю засыпаешь обратно."],
+     ["d","Копай аккуратно, «кубом», чтобы стенки и ступени были ровными. Или выровняй площадку по уровню ног."],
+     ["d","Под ногами разные слои: земля, глина, песок и камень, который лопатой не взять."],
+     ["t","Копать можно будет по всей огромной карте, и мир при этом не будет тормозить."]],
+     result:"вырыл яму, прокопал канал и выровнял площадку, а друг рядом видит то же самое."},
+   {t:"Рюкзак, в котором хочется копаться", icon:"inv", about:"Укладывать снаряжение так же интересно, как его добывать.", items:[
+     ["p","Вещи раскладываются по клеткам: размер каждой зависит от её настоящих размеров, вещи можно поворачивать и сортировать."],
+     ["d","Одежда, разгрузка, рюкзак и пояс дают место для вещей, сумки кладутся в сумки."],
+     ["d","На пояс и разгрузку навешиваются подсумки, кобура и чехлы для ножа и фляжки."],
+     ["d","Вещь в руке видят все вокруг."],
+     ["d","Подобрать, забрать или выбросить можно одним щелчком, а подсумок сам пристёгивается на свободное место."],
+     ["d","В костёр, на стройку или в чужой брошенный рюкзак можно заглянуть и переложить вещи."],
+     ["d","Дрова в костре прогорают одно за другим. Что не сгорело, можно забрать обратно."],
+     ["d","Что попало в огонь, сгорает: дерево оставляет угли, ткань золу."],
+     ["d","У ёмкостей свои свойства: в горящем костре вещи портятся, а в бочке будут выделываться шкуры и солиться огурцы."],
+     ["d","Вещи изнашиваются: целая, поношенная, повреждённая, испорченная, сломанная."],
+     ["t","Тяжёлый рюкзак утомляет и гремит на ходу, промокший тяжелеет, а порванная сумка теряет вещи."],
+     ["t","Можно передать вещь другу прямо в руки."]],
+     result:"носишь вещи, раскладываешь их и делишься с другом."},
+   {t:"Мастерство из всего", icon:"craft", about:"Важно не то, что это за вещь, а то, какая она: острая, твёрдая, гибкая.", items:[
+     ["p","Соединяй, поджигай, разбирай и ломай. Скоро можно будет ещё рубить деревья, разделывать туши и нагревать."],
+     ["d","Каждая вещь из чего-то сделана, и её можно разобрать на эти части."],
+     ["d","Стул разбирается на доски и гвозди. Если его сломать, часть пропадёт, а сколько — зависит от инструмента."],
+     ["d","Наломай палок, высеки искру кремнём и разведи костёр."],
+     ["d","Чем лучше материалы и инструмент, тем лучше получается вещь."],
+     ["p","Работа требует времени, а скоро её будет видно и по движениям рук."],
+     ["t","Бесполезных вещей нет: из осколков, пуговиц, перьев и костей выйдут бусы, амулеты и обереги."]],
+     result:"острый камень, палка и верёвка превращаются в каменный топор."},
+   {t:"Огонь, еда и выживание", icon:"fire", about:"Чтобы жить, нужны тепло, вода и еда.", items:[
+     ["d","Ставь котелок на огонь, кипяти воду из лужи, вари и жарь."],
+     ["d","Голод, жажда, холод, а ещё болезни и раны, которые надо лечить."],
+     ["d","День сменяется ночью, а ночью холодает."],
+     ["t","Опасности, от которых спасает только горящий огонь."]],
+     result:"<b>первой главы:</b> вдвоём от охапки палок до горячей еды."},
+   {t:"Мир, который помнит", icon:"save", items:[
+     ["t","Вышел из игры, вернулся, а всё на месте: вещи, костры и вырытые ямы."]]},
+   {t:"Живые движения", icon:"anim", items:[
+     ["t","Персонаж берёт, бросает, рубит, ест и мастерит на твоих глазах."]]},
+   {t:"Понятно с первого взгляда", icon:"ui", items:[
+     ["d","Подсказки с клавишами прямо у прицела."],
+     ["t","Короткое вступление, чтобы освоиться."],
+     ["t","Красивые окна и иконки вещей."]]},
+   {t:"Голос мира", icon:"sound", items:[
+     ["t","Шаги по разной земле, треск огня, вода, ветер и звуки ночи."]]}
+  ]},
+ {id:"ch2", n:2, title:"Живой мир", sub:"Мир растёт, охотится и меняет погоду сам по себе",
+  stages:[
+   {t:"Лес и травы", icon:"plant", items:[
+     ["t","Деревья растут из семян. Вырубка зарастает травой и кустами, а лес возвращается не скоро."],
+     ["t","Ветер приносит семена издалека, и жизнь возвращается даже на пустошь."],
+     ["t","Брошенные дома зарастают, в руинах селится дичь."]],
+     result:"вырубленный лес медленно поднимается, а заброшенный дом уходит в зелень."},
+   {t:"Звери и охота", icon:"animal", items:[
+     ["t","Десятки видов: травоядные, хищники, падальщики, ночные, стайные и одиночки."],
+     ["t","Из туши получаются мясо, шкура, кости и жилы."],
+     ["t","Хищники и добыча держат друг друга в равновесии. Ты тоже часть этой цепи."],
+     ["t","Звери плодятся, голодают и уходят туда, где есть еда."]]},
+   {t:"Погода и времена года", icon:"weather", items:[
+     ["t","Лето, осень и зима: к холодам надо запасаться."],
+     ["t","По приметам можно угадать, какая будет погода."],
+     ["t","Грозы, пожары, бури, смерчи и засухи."]],
+     result:"готовишься к зиме, а буря ломает плохо сколоченный дом."},
+   {t:"Знания и книги", icon:"book", items:[
+     ["t","У каждого свой набор умений и рецептов."],
+     ["t","Знания дают книги, опыт, упорство и смелые опыты."],
+     ["t","Знание можно записать, если есть бумага, чернила и время. Книга хрупкая: её могут украсть, сжечь или намочить."],
+     ["t","Самый надёжный путь — научить другого человека."],
+     ["t","После смерти остаются книги и ученики."]],
+     result:"один мастер огня, другой мастер металла, и им выгодно меняться."}
+  ]},
+ {id:"ch3", n:3, title:"Пробуждение", sub:"Поселенцы, дикари, вода, смерть и доброе имя",
+  stages:[
+   {t:"Поселенцы и одичавшие", icon:"settle", items:[
+     ["t","Новые дома появляются сами: их строят бродячие поселенцы, беженцы и бандиты."],
+     ["t","Одичавшие живут племенами: охотятся, строят шалаши, растят детей."],
+     ["t","Дикаря можно не убивать, а взять в плен и приручить заботой."],
+     ["t","Дети дикарей, выросшие среди людей, вырастают разумными."]],
+     result:"мир меняется, даже когда тебя нет рядом."},
+   {t:"Вода и земля", icon:"water", items:[
+     ["t","Вода течёт сама: по каналам, в ямы, через прорванные запруды."],
+     ["t","Строй плотины, рой каналы, поворачивай реки."],
+     ["t","Залитая земля плодородна, но наводнение может смыть всё."]],
+     result:"перегородил ручей плотиной, затопил низину и вырастил рис."},
+   {t:"Смерть и доброе имя", icon:"death", items:[
+     ["t","После гибели тело и вещи остаются там, где ты пал."],
+     ["t","Чтобы вернуться, нужно пройти испытание в царстве мёртвых."],
+     ["t","Вернёшься ты в теле одичавшего, сохранив часть знаний."],
+     ["t","Мир помнит, как ты жил. Честному испытание легче, грабителю и убийце тяжелее."],
+     ["t","Записанные и переданные другим знания не теряются даже после смерти."]]},
+   {t:"Торговля", icon:"trade", items:[
+     ["t","Меняйся с поселенцами и другими игроками. Цена зависит от того, насколько вещь хороша и редка."]]}
+  ]},
+ {id:"ch4", n:4, title:"Большой мир", sub:"Огромная карта, свои серверы и первые игроки",
+  stages:[
+   {t:"Огромная карта", icon:"map", items:[
+     ["t","Сотни квадратных километров леса, рек, руин и городов."],
+     ["t","Всё, что ты изменил, остаётся: срубленные деревья, вырытые ямы, постройки."],
+     ["t","Разные края: со своей природой, руинами и находками."]]},
+   {t:"Мир для всех", icon:"server", items:[
+     ["t","Свои серверы, которые работают всегда."],
+     ["p","Честная игра без обмана и копирования вещей."],
+     ["t","Закрытое тестирование: первые игроки и их отзывы."]]}
+  ]}
+];
+
+const LABEL = {d:"уже в игре", p:"в работе", t:"впереди"};
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function count(items){ const c={d:0,p:0,t:0}; items.forEach(i=>c[i[0]]++); c.all=c.d+c.p+c.t; return c; }
+function stageStatus(c){ if(c.d===c.all) return "d"; if(c.d+c.p>0) return "p"; return "t"; }
+function bar(c,cls){ const w=k=>(c[k]/c.all*100).toFixed(1);
+  return `<div class="${cls}"><span class="d" style="width:${w("d")}%"></span><span class="p" style="width:${w("p")}%"></span></div>`; }
+
+document.getElementById("stats").innerHTML = CHAPTERS.map(ch=>{
+  const c=count(ch.stages.flatMap(s=>s.items));
+  const pct=Math.round((c.d+c.p*.5)/c.all*100);
+  return `<a class="stat" href="#${ch.id}"><div class="big">${pct}%</div><h3>Глава ${ch.n}</h3><div class="sub">${esc(ch.title)}</div>${bar(c,"bar")}</a>`;
+}).join("");
+
+document.getElementById("chapters").innerHTML = CHAPTERS.map(ch=>{
+  const stages = ch.stages.map(s=>{
+    const c=count(s.items), st=stageStatus(c);
+    const main=s.items.slice(0,5), rest=s.items.slice(5);
+    const li=i=>`<li class="s-${i[0]}">${esc(i[1])}</li>`;
+    return `<article class="stage st-${st}">
+      <div class="ico"><svg viewBox="0 0 64 64"><use href="#i-${s.icon}"/></svg></div>
+      <div class="body">
+        <h3>${esc(s.t)} <span class="tag ${st}">${LABEL[st]}</span></h3>
+        ${s.about?`<p class="about">${esc(s.about)}</p>`:""}
+        <ul class="items">${main.map(li).join("")}</ul>
+        ${rest.length?`<details><summary>и ещё ${rest.length}</summary><ul class="items">${rest.map(li).join("")}</ul></details>`:""}
+        ${s.result?`<div class="result"><b>Итог</b> ${s.result}</div>`:""}
+      </div></article>`;
+  }).join("");
+  return `<section class="chapter" id="${ch.id}">
+    <div class="chead"><div class="cbadge"><span>глава<b>${ch.n}</b></span></div><div><h2>${esc(ch.title)}</h2><div class="sub">${esc(ch.sub)}</div></div></div>
+    <div class="timeline">${stages}</div></section>`;
+}).join("");
+</script>
+</body>
+</html>
