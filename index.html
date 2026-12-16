@@ -240,6 +240,28 @@ footer b{color:var(--text)}
     <article class="post big">
       <span class="new">НОВОЕ</span>
       <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="220" fill="#1b1720"/>
+        <ellipse cx="120" cy="170" rx="110" ry="40" fill="#ff7a1a" opacity=".16"/>
+        <g fill="#2a1a12"><rect x="80" y="164" width="80" height="9" rx="4" transform="rotate(10 120 168)"/><rect x="80" y="164" width="80" height="9" rx="4" transform="rotate(-10 120 168)"/></g>
+        <path class="flame" d="M106 166 C100 144 116 136 118 112 C126 130 138 136 136 154 C140 146 144 144 144 136 C152 150 148 162 140 168Z" fill="#ff8a2b"/>
+        <path class="flame" style="animation-delay:-.4s" d="M114 168 C112 156 120 150 122 138 C128 148 130 156 126 168Z" fill="#fff1b0"/>
+        <g font-family="sans-serif" font-size="17">
+          <rect x="210" y="42" width="170" height="30" rx="7" fill="#2b2530" opacity=".8"/><text x="224" y="63" fill="#9c958c">поджечь</text>
+          <rect x="204" y="80" width="182" height="34" rx="8" fill="#3a2f22" stroke="#ffc35a" stroke-width="2"/><text x="220" y="103" fill="#ffd88a">подбросить: палки</text>
+          <rect x="210" y="122" width="170" height="30" rx="7" fill="#2b2530" opacity=".8"/><text x="224" y="143" fill="#9c958c">поставить котелок</text>
+          <rect x="210" y="160" width="170" height="30" rx="7" fill="#2b2530" opacity=".6"/><text x="224" y="181" fill="#7d776f">еду на огонь</text>
+        </g>
+        <g fill="none" stroke="#ffc35a" stroke-width="3" stroke-linecap="round"><path d="M190 84 V108"/><path d="M184 90 L190 82 L196 90"/><path d="M184 102 L190 110 L196 102"/></g>
+      </svg>
+      <div class="txt">
+        <div class="when">Декабрь 2026</div>
+        <h3>Колёсико решает, что делать</h3>
+        <p>Подошёл к костру с пустыми руками — крути колёсико мыши и выбирай: подбросить дров, поджечь, поставить котелок или положить мясо на огонь. Если в рюкзаке и палки, и уголь, выберешь, что именно подкинуть. С лопатой в руках колёсико переключает «копать» и «выровнять», с камнем у стула — «разобрать» и «сломать». Игра предлагает только то, что сейчас можно сделать: нечего поставить — и пункта нет.</p>
+      </div>
+    </article>
+
+    <article class="post">
+      <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a2a"/><stop offset="1" stop-color="#3a2f3e"/></linearGradient></defs>
         <rect width="400" height="220" fill="url(#msky)"/>
         <g fill="#e7e2d9" opacity=".7"><circle cx="40" cy="30" r="1.5"/><circle cx="90" cy="60" r="1"/><circle cx="150" cy="22" r="1.2"/><circle cx="350" cy="40" r="1.4"/><circle cx="300" cy="18" r="1"/></g>
@@ -396,7 +418,7 @@ footer b{color:var(--text)}
 </main>
 
 <footer>
-  <b>Искра знания</b> · дорожная карта · обновлено <span id="upd">16.12.2026</span><br>
+  <b>Искра знания</b> · дорожная карта · обновлено <span id="upd">17.12.2026</span><br>
   Игра в разработке. Картинки на странице — это иллюстрации, а не кадры из игры. Планы и порядок работ могут меняться.
 </footer>
 
@@ -465,7 +487,7 @@ const CHAPTERS = [
      result:"носишь вещи, раскладываешь их и делишься с другом."},
    {t:"Мастерство из всего", icon:"craft", about:"Важно не то, что это за вещь, а то, какая она: острая, твёрдая, гибкая.", items:[
      ["p","Соединяй, поджигай, разбирай и ломай. Скоро можно будет ещё рубить деревья, разделывать туши и нагревать."],
-     ["t","Всё под рукой: что держишь, тем и работаешь, а колёсиком мыши выбираешь, что именно сделать."],
+     ["d","Всё под рукой: что держишь, тем и работаешь, а колёсиком мыши выбираешь, что именно сделать."],
      ["t","Руби сухие деревья и кусты, раскалывай брёвна на поленья и щепу, режь ткань на лоскуты и мясо на куски, заостряй палки и закаляй их у огня."],
      ["d","Каждая вещь из чего-то сделана, и её можно разобрать на эти части."],
      ["d","Стул разбирается на доски и гвозди. Если его сломать, часть пропадёт, а сколько — зависит от инструмента."],
