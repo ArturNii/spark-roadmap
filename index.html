@@ -243,6 +243,28 @@ footer b{color:var(--text)}
     <article class="post big">
       <span class="new">НОВОЕ</span>
       <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26303a"/><stop offset="1" stop-color="#5a4430"/></linearGradient></defs>
+        <rect width="400" height="220" fill="url(#dsky)"/>
+        <path d="M0 140 L400 140 L400 220 L0 220Z" fill="#5a3f28"/>
+        <path d="M70 140 L90 190 L190 190 L205 140Z" fill="#1f1610"/>
+        <path d="M205 140 L190 190 L170 190 L186 150 Z" fill="#3a2a1c"/>
+        <path d="M225 140 C240 104 290 100 312 140Z" fill="#7a5a3a"/>
+        <g fill="#8a6a44"><circle cx="246" cy="118" r="4"/><circle cx="272" cy="108" r="5"/><circle cx="296" cy="124" r="3.5"/></g>
+        <g transform="translate(150 50)"><circle r="9" fill="#0b090d"/><path d="M-11 11 Q0 5 11 11 L14 70 L-14 70Z" fill="#0b090d"/><rect x="10" y="10" width="5" height="64" rx="2" transform="rotate(-30 12 40)" fill="#a4552a"/></g>
+        <g fill="#7a5a3a" opacity=".95"><circle cx="214" cy="84" r="6"/><circle cx="228" cy="76" r="4.5"/><circle cx="204" cy="92" r="3.5"/></g>
+        <g fill="none" stroke="#ffc35a" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M186 70 Q210 52 232 74"/><path d="M226 66 L233 75 L222 77"/></g>
+        <g transform="translate(330 150)"><path d="M-22 -18 L22 -18 L18 14 L-18 14Z" fill="#6b7380"/><path d="M-22 -18 C-10 -28 10 -28 22 -18Z" fill="#7a5a3a"/><path d="M-22 -18 Q0 -48 22 -18" fill="none" stroke="#9aa0a8" stroke-width="2.5"/></g>
+        <ellipse cx="130" cy="140" rx="70" ry="10" fill="none" stroke="#ffc35a" stroke-width="2" stroke-dasharray="6 5" opacity=".6"/>
+      </svg>
+      <div class="txt">
+        <div class="when">Декабрь 2026</div>
+        <h3>Земля теперь настоящая</h3>
+        <p>Лопата больше не стирает землю в пустоту: зажал кнопку — персонаж сам копает и бросает землю в кучу рядом с ямой, а если показать на ведро, мешок или тачку, то прямо туда. Засыпать яму или выровнять площадку можно только той землёй, что лежит рядом, — нет кучи, нет и засыпки. Песок копается легко, глина тяжело, камень не берётся. Площадку можно выровнять ровно по уровню ног или ровным склоном, а перед этим увидеть, где срежется и где досыплется. И осторожнее с подкопами: нависшая земля сначала осыпается комьями, а потом обваливается.</p>
+      </div>
+    </article>
+
+    <article class="post">
+      <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><linearGradient id="csky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a2c"/><stop offset="1" stop-color="#4a3a2a"/></linearGradient></defs>
         <rect width="400" height="220" fill="url(#csky)"/>
         <path d="M0 176 L400 176 L400 220 L0 220Z" fill="#3e3022"/>
@@ -289,7 +311,7 @@ footer b{color:var(--text)}
       </div>
     </article>
 
-    <article class="post">
+    <article class="post old">
       <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a2a"/><stop offset="1" stop-color="#3a2f3e"/></linearGradient></defs>
         <rect width="400" height="220" fill="url(#msky)"/>
@@ -442,7 +464,7 @@ footer b{color:var(--text)}
     <div class="card"><svg viewBox="0 0 64 64"><use href="#i-anim"/></svg><div><h3>Живые руки</h3><p>Персонаж будет копать, рубить, есть и мастерить на твоих глазах, а не только двигать полоски.</p></div></div>
     <div class="card"><svg viewBox="0 0 64 64"><use href="#i-sound"/></svg><div><h3>Голос мира</h3><p>Треск костра, шорох шагов по гравию и траве, ветер в руинах и звуки ночи.</p></div></div>
     <div class="card"><svg viewBox="0 0 64 64"><use href="#i-animal"/></svg><div><h3>Первые опасности</h3><p>Чтобы держать огонь горящим было зачем.</p></div></div>
-    <div class="card"><svg viewBox="0 0 64 64"><use href="#i-voxel"/></svg><div><h3>Земля по-настоящему</h3><p>Вынутая лопатой земля не пропадает: её придётся куда-то ссыпать или увезти.</p></div></div>
+    <div class="card"><svg viewBox="0 0 64 64"><use href="#i-voxel"/></svg><div><h3>Своя тачка</h3><p>Тачку можно будет катить: увезти землю или груз туда, где он нужен.</p></div></div>
   </div>
 </section>
 </main>
@@ -500,7 +522,8 @@ const CHAPTERS = [
      ["d","Лопатой роешь ямы, траншеи и ниши, а лишнюю землю засыпаешь обратно."],
      ["d","Копай аккуратно, «кубом», чтобы стенки и ступени были ровными. Или выровняй площадку по уровню ног."],
      ["d","Под ногами разные слои: земля, глина, песок и камень, который лопатой не взять."],
-     ["t","Копать станет как по-настоящему, но без лишней рутины: земля летит в кучу рядом, в ведро или в тачку, а засыпать яму можно только той землёй, что накопал."],
+     ["d","Копать — как по-настоящему, но без лишней рутины: земля летит в кучу рядом, в ведро или в тачку, а засыпать яму можно только той землёй, что накопал."],
+     ["d","Нависшая над подкопом земля осыпается и обваливается — рыть пещеры надо с умом."],
      ["t","Тачку можно будет катить: отвезти землю или груз туда, где он нужен."],
      ["t","Земля будет как настоящая: трава, камешки, а свежевырытая яма темнее и со временем зарастает."],
      ["t","Копать можно будет по всей огромной карте вместе с сотней-другой игроков, и мир при этом не будет тормозить."]],
