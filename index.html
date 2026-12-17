@@ -243,6 +243,26 @@ footer b{color:var(--text)}
     <article class="post big">
       <span class="new">НОВОЕ</span>
       <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2430"/><stop offset="1" stop-color="#4a3a2a"/></linearGradient></defs>
+        <rect width="400" height="220" fill="url(#bsky)"/>
+        <path d="M0 150 L400 150 L400 220 L0 220Z" fill="#5a3f28"/>
+        <path d="M40 150 L250 150 L250 158 L40 158Z" fill="#6c8a4a" opacity=".55"/>
+        <path d="M270 150 C285 126 320 124 336 150Z" fill="#7a5a3a"/>
+        <g transform="translate(120 102)"><circle r="8" fill="#0b090d"/><path d="M-10 10 Q0 4 10 10 L12 48 L-12 48Z" fill="#0b090d"/><rect x="10" y="2" width="5" height="52" rx="2" transform="rotate(28 12 28)" fill="#a4552a"/></g>
+        <ellipse cx="330" cy="98" rx="26" ry="8" fill="#2a1a12"/>
+        <path d="M304 98 L308 128 L352 128 L356 98Z" fill="#3a3a44"/>
+        <g fill="#c0603a"><circle cx="322" cy="96" r="5"/><circle cx="336" cy="95" r="4"/></g>
+        <g fill="none" stroke="#ffc35a" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round" opacity=".7"><path d="M140 110 Q230 70 316 92"/></g>
+      </svg>
+      <div class="txt">
+        <div class="when">18 декабря 2026</div>
+        <h3>Котелок под рукой, бугры под лопатой</h3>
+        <p>Держишь топор, а мясо пора в котелок? Нажми на колёсико мыши, и список переключится с действий топора на действия с котелком. Можно и проще: открой рюкзак, щёлкни правой кнопкой по еде и положи её в котелок, если он рядом. А лопатой теперь можно срезать бугор, даже когда рядом нет кучи земли: срезанная земля сама засыплет ямки вокруг, а лишнее ляжет в кучу рядом.</p>
+      </div>
+    </article>
+
+    <article class="post">
+      <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16202a"/><stop offset="1" stop-color="#3a3026"/></linearGradient></defs>
         <rect width="400" height="220" fill="url(#psky)"/>
         <g fill="#e7e2d9" opacity=".6"><circle cx="40" cy="26" r="1.2"/><circle cx="150" cy="18" r="1"/><circle cx="330" cy="30" r="1.3"/></g>
@@ -290,7 +310,7 @@ footer b{color:var(--text)}
       </div>
     </article>
 
-    <article class="post">
+    <article class="post old">
       <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26303a"/><stop offset="1" stop-color="#5a4430"/></linearGradient></defs>
         <rect width="400" height="220" fill="url(#dsky)"/>
@@ -519,7 +539,7 @@ footer b{color:var(--text)}
 </main>
 
 <footer>
-  <b>Искра знания</b> · дорожная карта · обновлено <span id="upd">17.12.2026</span><br>
+  <b>Искра знания</b> · дорожная карта · обновлено <span id="upd">18.12.2026</span><br>
   Игра в разработке. Картинки на странице — это иллюстрации, а не кадры из игры. Планы и порядок работ могут меняться.
 </footer>
 
@@ -586,6 +606,8 @@ const CHAPTERS = [
      ["d","Под ногами разные слои: земля, глина, песок и камень, который лопатой не взять."],
      ["d","Копать — как по-настоящему, но без лишней рутины: земля летит в кучу рядом, в ведро или в тачку, а засыпать яму можно только той землёй, что накопал."],
      ["d","Нависшая над подкопом земля осыпается и обваливается — рыть пещеры надо с умом."],
+     ["d","Бугор можно срезать и без кучи земли рядом: срезанным он сам засыпает ямки вокруг."],
+     ["t","Площадки можно будет ровнять кругом или квадратом, а отвал будет расти аккуратной кучей."],
      ["t","Тачку можно будет катить: отвезти землю или груз туда, где он нужен."],
      ["t","Земля будет как настоящая: трава, камешки, а свежевырытая яма темнее и со временем зарастает."],
      ["t","Копать можно будет по всей огромной карте вместе с сотней-другой игроков, и мир при этом не будет тормозить."]],
@@ -617,6 +639,7 @@ const CHAPTERS = [
      result:"острый камень, палка и верёвка превращаются в каменный топор."},
    {t:"Огонь, еда и выживание", icon:"fire", about:"Чтобы жить, нужны тепло, вода и еда.", items:[
      ["d","Ставь котелок на огонь, кипяти воду из лужи, вари и жарь."],
+     ["d","Положить еду в котелок можно, не выпуская топор из рук."],
      ["d","Голод, жажда, холод, а ещё болезни и раны, которые надо лечить."],
      ["d","День сменяется ночью, а ночью холодает."],
      ["d","В округе бродят волки: ночью их больше, и только горящий огонь держит их на расстоянии."],
