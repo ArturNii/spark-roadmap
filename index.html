@@ -243,6 +243,22 @@ footer b{color:var(--text)}
     <article class="post big">
       <span class="new">НОВОЕ</span>
       <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2330"/><stop offset="1" stop-color="#3f3426"/></linearGradient></defs>
+        <rect width="400" height="220" fill="url(#bsky)"/>
+        <path d="M0 160 L140 160 Q200 146 260 160 L400 160 L400 220 L0 220Z" fill="#6a4a2c"/>
+        <path d="M140 160 Q200 146 260 160 L250 172 Q200 178 150 172Z" fill="#4f3520"/>
+        <g fill="none" stroke="#e8f0e8" stroke-width="2" stroke-dasharray="6 6" opacity=".6"><path d="M140 160 L260 160"/></g>
+        <g fill="none" stroke="#ffc35a" stroke-width="2.5" stroke-linecap="round" opacity=".8"><path d="M200 128 L200 146"/><path d="M193 139 L200 146 L207 139"/></g>
+        <g transform="translate(320 96)"><circle r="9" fill="#0b090d"/><path d="M-11 11 Q0 5 11 11 L13 64 L-13 64Z" fill="#0b090d"/><rect x="-16" y="6" width="5" height="60" rx="2" transform="rotate(32 -14 36)" fill="#a4552a"/></g>
+      </svg>
+      <div class="txt">
+        <div class="when">19 декабря 2026</div>
+        <h3>Где копали — видно</h3>
+        <p>Выкопанная земля рыхлее: в куче и в ведре её больше, чем было в яме. Засыпаешь яму обратно — над ней остаётся небольшой бугорок другого цвета. Он держится около получаса и оседает, когда рядом никого нет, — земля становится как прежде. Так можно найти, где кто-то что-то закопал. А если прошлись лопатой и разровняли — следа уже нет.</p>
+      </div>
+    </article>
+    <article class="post">
+      <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2330"/><stop offset="1" stop-color="#46382a"/></linearGradient></defs>
         <rect width="400" height="220" fill="url(#psky)"/>
         <path d="M0 160 L400 160 L400 220 L0 220Z" fill="#6a4a2c"/>
@@ -275,7 +291,7 @@ footer b{color:var(--text)}
       </div>
     </article>
 
-    <article class="post">
+    <article class="post old">
       <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2230"/><stop offset="1" stop-color="#3d3226"/></linearGradient></defs>
         <rect width="400" height="220" fill="url(#hsky)"/>
@@ -685,7 +701,7 @@ const CHAPTERS = [
      ["d","Выровнять кочки и ямки можно одним движением: склон остаётся склоном, а лишняя земля ложится в ту кучу, что уже рядом."],
      ["d","Куча земли уходит обратно в яму вся, без остатка, а место, где она лежала, становится как прежде."],
      ["d","У лопаты есть режимы: копать, подровнять, выровнять горизонтально — выбираются нажатием на колёсико."],
-     ["t","Засыпанная яма какое-то время видна небольшим бугорком — так можно найти, где что-то закопано."],
+     ["d","Засыпанная яма какое-то время видна небольшим бугорком — так можно найти, где что-то закопано."],
      ["t","Большую площадку можно будет разметить, а потом пройтись и выровнять её по подсказкам, видя, сколько ещё осталось."],
      ["t","Площадки можно будет ровнять кругом или квадратом, а отвал будет расти аккуратной кучей."],
      ["t","Тачку можно будет катить: отвезти землю или груз туда, где он нужен."],
