@@ -243,6 +243,24 @@ footer b{color:var(--text)}
     <article class="post big">
       <span class="new">НОВОЕ</span>
       <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="hssky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3346"/><stop offset="1" stop-color="#c98a52"/></linearGradient></defs>
+        <rect width="400" height="220" fill="url(#hssky)"/>
+        <path d="M0 120 L60 70 L110 105 L170 55 L240 110 L300 80 L400 125 L400 220 L0 220Z" fill="#4a5262"/>
+        <path d="M0 160 Q100 148 200 156 Q300 164 400 152 L400 220 L0 220Z" fill="#4c5a33"/>
+        <g fill="#24361f"><path d="M330 158 L345 110 L360 158Z"/><path d="M352 160 L370 100 L388 160Z"/><path d="M308 160 L320 124 L332 160Z"/></g>
+        <path d="M240 172 Q290 164 330 172 Q290 182 240 172Z" fill="#5c8fb8" opacity=".85"/>
+        <g transform="translate(70 104)"><path d="M0 34 L50 4 L100 34Z" fill="#5a4636"/><rect x="8" y="34" width="84" height="40" fill="#8a6440"/><g stroke="#6b4a2e" stroke-width="2"><path d="M8 42 H92 M8 50 H92 M8 58 H92 M8 66 H92"/></g><rect x="22" y="44" width="16" height="14" fill="#ffc35a"/><rect x="62" y="44" width="16" height="14" fill="#ffb347" opacity=".8"/><rect x="72" y="-4" width="9" height="22" fill="#6d6a66"/></g>
+        <g fill="none" stroke="#a47a4e" stroke-width="2"><path d="M20 178 H220 M20 172 V184 M60 172 V184 M100 172 V184 M140 172 V184 M180 172 V184 M220 172 V184"/></g>
+        <rect x="196" y="150" width="16" height="12" fill="#6b4a2e"/><path d="M192 150 L204 140 L216 150Z" fill="#5a4636"/>
+      </svg>
+      <div class="txt">
+        <div class="when">21 декабря 2026</div>
+        <h3>Усадьба</h3>
+        <p>У мира появился первый обжитой уголок. Бревенчатая изба с кухней и каменным камином — в нём горит костёр, — и спальня. Сарай, колодец с водой, двор за деревянным забором, поле, небольшое озеро, горы поодаль и лес, где живут волки. Землю здесь можно копать везде — даже горы, а внутри них камень, глина и песок. В избе свой полумрак: войдёшь с яркого солнца — глаза за мгновение привыкнут к темноте, а вечером в доме темнеет вместе с улицей. Скоро в избе появится мебель, а лес можно будет рубить.</p>
+      </div>
+    </article>
+    <article class="post">
+      <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><linearGradient id="padsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2330"/><stop offset="1" stop-color="#3d3326"/></linearGradient></defs>
         <rect width="400" height="220" fill="url(#padsky)"/>
         <path d="M0 165 Q60 150 120 162 Q200 176 280 158 Q340 148 400 160 L400 220 L0 220Z" fill="#6a4a2c"/>
@@ -275,7 +293,7 @@ footer b{color:var(--text)}
         <p>Отметь место для земли (Shift+F) — и там вырастет аккуратная горка, которая становится больше с каждой лопатой. По ней можно забраться, а набрать из неё землю может любой: себе в кучу, в тачку или сразу засыпать яму. Копать прямо под горкой нельзя — так в ней не останется скрытых ям. Сняли метку — горка остаётся, её можно выбрать снова. А режимы лопаты теперь под рукой: Shift и нажатие на колёсико сразу открывают выбор, подсказка всегда видна под действием.</p>
       </div>
     </article>
-    <article class="post">
+    <article class="post old">
       <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2330"/><stop offset="1" stop-color="#3f3426"/></linearGradient></defs>
         <rect width="400" height="220" fill="url(#bsky)"/>
@@ -664,7 +682,7 @@ footer b{color:var(--text)}
 </main>
 
 <footer>
-  <b>Искра знания</b> · дорожная карта · обновлено <span id="upd">19.12.2026</span><br>
+  <b>Искра знания</b> · дорожная карта · обновлено <span id="upd">21.12.2026</span><br>
   Игра в разработке. Картинки на странице — это иллюстрации, а не кадры из игры. Планы и порядок работ могут меняться.
 </footer>
 
@@ -719,7 +737,8 @@ const CHAPTERS = [
   stages:[
    {t:"Вдвоём в новом мире", icon:"net", about:"Основа всего: ты и друг в одном мире.", items:[
      ["d","Ходи, бегай, осматривайся. Подходи к вещам и бери их в руки."],
-     ["d","Играй вдвоём с другом с первого дня."]]},
+     ["d","Играй вдвоём с другом с первого дня."],
+     ["d","Первый обжитой уголок мира — усадьба: изба с камином, сарай, колодец, двор, поле, озеро, горы и лес."]]},
    {t:"У каждой вещи свой характер", icon:"items", about:"Камень тяжёлый и твёрдый, палка лёгкая и горит, тряпка мягкая и впитывает воду.", items:[
      ["d","У каждой вещи свой вес, размер, прочность, острота и горючесть, а у еды ещё и сытость."],
      ["d","Вещи можно поднять, бросить или положить на землю."],
