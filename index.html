@@ -243,6 +243,23 @@ footer b{color:var(--text)}
     <article class="post big">
       <span class="new">НОВОЕ</span>
       <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="mmsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4a66"/><stop offset="1" stop-color="#c98f5a"/></linearGradient></defs>
+        <rect width="400" height="220" fill="url(#mmsky)"/>
+        <g fill="#4a5262" opacity=".55"><rect x="250" y="70" width="18" height="70"/><rect x="274" y="54" width="14" height="86"/><rect x="296" y="80" width="22" height="60"/><rect x="326" y="62" width="12" height="78"/></g>
+        <g fill="#24361f"><path d="M200 150 L222 76 L244 150Z"/><path d="M236 152 L262 70 L288 152Z"/><path d="M340 152 L364 80 L388 152Z"/></g>
+        <path d="M0 150 Q200 140 400 152 L400 220 L0 220Z" fill="#3e5a2a"/>
+        <g transform="translate(250 112)"><path d="M-6 30 L60 0 L126 30Z" fill="#5a4636"/><rect x="0" y="30" width="120" height="44" fill="#6b4a2e"/><g stroke="#4f3622" stroke-width="2"><path d="M0 41 H120 M0 52 H120 M0 63 H120"/></g><rect x="50" y="44" width="18" height="30" fill="#2e2016"/><rect x="18" y="40" width="16" height="12" fill="#ffd27a"/><rect x="86" y="40" width="16" height="12" fill="#ffd27a"/></g>
+        <ellipse cx="226" cy="196" rx="12" ry="5" fill="#ff9a3c" opacity=".9"/><path d="M220 196 Q226 178 232 196Z" fill="#ffd27a"/>
+        <g transform="translate(26 40)"><rect width="150" height="140" rx="10" fill="#141a22" opacity=".78"/><g fill="#d8cdb8"><rect x="16" y="20" width="96" height="14" rx="4"/><rect x="16" y="46" width="80" height="14" rx="4" opacity=".75"/><rect x="16" y="72" width="88" height="14" rx="4" opacity=".75"/><rect x="16" y="98" width="70" height="14" rx="4" opacity=".75"/></g><rect x="16" y="20" width="4" height="14" fill="#ffc35a"/></g>
+      </svg>
+      <div class="txt">
+        <div class="when">23 декабря 2026</div>
+        <h3>Главное меню и учебник</h3>
+        <p>У игры появилось главное меню: тёплая изба с костром у опушки, а далеко за лесом, в дымке, — что-то, о чём лучше пока не спрашивать. Отсюда начинается новая игра, хранятся твои миры (с названием и днём, их можно переименовать и удалить), отсюда же зовёшь друга по адресу или подключаешься к нему. В настройках — графика, экран, мышь и обзор. А ещё есть учебник: что умеет персонаж и как устроен мир, с поиском и картинками прямо из игры. В игре меню открывается на F1, и в одиночной игре мир на это время замирает.</p>
+      </div>
+    </article>
+    <article class="post">
+      <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><linearGradient id="frsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb0c8"/><stop offset="1" stop-color="#d9c9a0"/></linearGradient></defs>
         <rect width="400" height="220" fill="url(#frsky)"/>
         <g fill="#2f4a2a"><path d="M20 150 L44 60 L68 150Z"/><path d="M60 152 L90 40 L120 152Z"/><path d="M300 150 L326 52 L352 150Z"/><path d="M340 152 L366 70 L392 152Z"/></g>
@@ -278,7 +295,7 @@ footer b{color:var(--text)}
         <p>В избе появилась мебель, и каждая её вещь — настоящая. На кухне накрыт стол: доска, кувшин, тарелки, кружки и ложки, рядом лавка, стулья и табурет. В шкафу у стены — посуда про запас, на посудной полке — кружки и ложки. В спальне кровать с курткой, тумбочка с ремнём и ножнами, на полке — бинты и шина. В сарае на полках ждут молоток, клещи и гвозди. Любую вещь можно взять, а свою — положить на стол, полку или кровать: она останется лежать там, где её оставили.</p>
       </div>
     </article>
-    <article class="post">
+    <article class="post old">
       <svg class="pic" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><radialGradient id="insp" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#3a3430"/><stop offset="1" stop-color="#121014"/></radialGradient></defs>
         <rect width="400" height="220" fill="#1a1820"/>
@@ -882,7 +899,8 @@ const CHAPTERS = [
      ["t","Персонаж берёт, бросает, рубит, ест и мастерит на твоих глазах."]]},
    {t:"Понятно с первого взгляда", icon:"ui", items:[
      ["d","Подсказки с клавишами прямо у прицела."],
-     ["t","Короткое вступление, чтобы освоиться."],
+     ["d","Главное меню: новая игра, твои миры, игра с другом, настройки."],
+     ["p","Учебник с картинками из игры; короткое вступление — позже."],
      ["p","Красивые окна и иконки вещей."],
      ["t","Аккуратные сообщения на экране: что случилось с тобой, видишь только ты."]]},
    {t:"Голос мира", icon:"sound", items:[
